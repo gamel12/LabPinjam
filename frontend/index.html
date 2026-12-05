@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabPinjam</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<main id="view-login" class="auth-wrap hidden">
+  <section class="auth-card">
+    <div class="brand"><span class="logo">LP</span><span>LabPinjam</span></div>
+    <h1>Masuk</h1>
+    <p class="muted">Masuk dengan NIM dan kata sandi.</p>
+    <form id="form-login" novalidate>
+      <label>NIM<input name="nim" autocomplete="username" placeholder="103112400072" required></label>
+      <label>Kata sandi<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="form-error" id="login-error"></p>
+      <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+    </form>
+    <p class="switch">Belum punya akun? <a href="#register">Daftar</a></p>
+    <p class="hint">Demo petugas: <code>petugas</code> / <code>admin123</code><br>Demo mahasiswa: <code>103112400072</code> / <code>mahasiswa123</code></p>
+  </section>
+</main>
+
+<!-- REGISTER -->
+<main id="view-register" class="auth-wrap hidden">
+  <section class="auth-card">
+    <div class="brand"><span class="logo">LP</span><span>LabPinjam</span></div>
+    <h1>Daftar akun</h1>
+    <p class="muted">Akun mahasiswa untuk meminjam alat laboratorium.</p>
+    <form id="form-register" novalidate>
+      <label>Nama lengkap<input name="nama" required></label>
+      <label>NIM<input name="nim" inputmode="numeric" required></label>
+      <label>Kata sandi<input name="password" type="password" autocomplete="new-password" required></label>
+      <label>Konfirmasi kata sandi<input name="konfirmasi" type="password" autocomplete="new-password" required></label>
+      <p class="form-error" id="register-error"></p>
+      <button class="btn btn-primary btn-block" type="submit">Daftar</button>
+    </form>
+    <p class="switch">Sudah punya akun? <a href="#login">Masuk</a></p>
+  </section>
+</main>
+
+<!-- DASHBOARD -->
+<div id="view-dashboard" class="hidden">
+  <header class="topbar">
+    <div class="brand"><span class="logo">LP</span><span>LabPinjam</span></div>
+    <div class="user">
+      <span id="user-name"></span><span class="badge badge-role" id="user-role"></span>
+      <button class="btn btn-ghost" id="btn-logout">Keluar</button>
+    </div>
+  </header>
+  <main class="container">
+    <h1>Dashboard</h1>
+    <section class="stats" id="stats"></section>
+    <nav class="tabs" id="tabs"></nav>
+    <section class="panel">
+      <div class="panel-head">
+        <input class="search" id="search" type="search" placeholder="Cari...">
+        <div id="panel-actions"></div>
+      </div>
+      <div class="table-wrap"><table id="table"></table></div>
+    </section>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg hidden" id="modal-bg">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h2 id="modal-title"></h2>
+    <form id="modal-form" novalidate>
+      <div id="modal-fields"></div>
+      <p class="form-error" id="modal-error"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="modal-cancel">Batal</button>
+        <button type="submit" class="btn btn-primary" id="modal-submit">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="toast hidden" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
