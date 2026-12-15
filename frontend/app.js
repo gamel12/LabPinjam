@@ -6,7 +6,7 @@ let tab = 'alat';
 let cache = { alat: [], peminjam: [], peminjaman: [] };
 
 async function api(path, method = 'GET', body) {
-  const res = await fetch('/api' + path, {
+  const res = await fetch(__API_BASE__ + path, {
     method,
     headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
     body: body ? JSON.stringify(body) : undefined,

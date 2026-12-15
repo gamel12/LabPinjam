@@ -1,0 +1,16 @@
+{
+  "name": "labpinjam-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "dotenv": "18.0.10",
+    "esbuild": "0.28.2"
+  }
+}
