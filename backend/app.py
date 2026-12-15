@@ -3,14 +3,21 @@
 Semua data awal ditulis sebagai dictionary Python. Perubahan saat runtime
 hanya tersimpan di memori dan kembali ke data awal saat proses di-restart.
 """
+import os
 import secrets
 from datetime import date
 from pathlib import Path
 
+from dotenv import load_dotenv
 from flask import Flask, jsonify, request, send_from_directory
 from werkzeug.security import check_password_hash, generate_password_hash
 
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+BACKEND_DIR = Path(__file__).resolve().parent
+load_dotenv(BACKEND_DIR / ".env")
+FRONTEND_DIR = BACKEND_DIR.parent / "frontend"
+HOST = os.getenv("HOST", "127.0.0.1")
+PORT = int(os.getenv("PORT", "5001"))
+APP_DEBUG = os.getenv("APP_DEBUG", "false").lower() in {"1", "true", "yes"}
 app = Flask(__name__, static_folder=None)
 
 # ----------------------------------------------------------------- DATA AWAL
@@ -424,11 +431,13 @@ def index():
 def static_files(name):
     if name.startswith("api/"):
         return err("Endpoint tidak ditemukan", 404)
+    # Hanya asset web yang boleh disajikan; .env dan node_modules tidak boleh diakses browser.
+    if name not in {"style.css", "dist/app.js"}:
+        return err("File tidak ditemukan", 404)
     return send_from_directory(FRONTEND_DIR, name)
 
 
 if __name__ == "__main__":
     # Gunakan satu proses saja: data in-memory tidak dibagi antar worker.
-    import os
     # Port 5000 dipakai AirPlay Receiver di macOS, jadi bawaan memakai 5001.
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5001)), debug=False)
+    app.run(host=HOST, port=PORT, debug=APP_DEBUG)
