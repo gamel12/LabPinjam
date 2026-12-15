@@ -1,6 +1,6 @@
-# LabPinjam — Tugas 13
+# LabPinjam
 
-Aplikasi web peminjaman alat laboratorium yang berasal dari proyek Tugas 11, dengan penerapan tiga prinsip Twelve-Factor App untuk Tugas 13.
+Aplikasi web peminjaman alat laboratorium dengan arsitektur front-end dan back-end serta penerapan prinsip Twelve-Factor App.
 
 - **Frontend**: HTML, CSS, JavaScript (folder `frontend/`), dibangun menggunakan esbuild.
 - **Backend**: Python Flask, REST API di `/api` (folder `backend/`).
